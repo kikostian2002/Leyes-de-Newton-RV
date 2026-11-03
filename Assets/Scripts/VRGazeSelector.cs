@@ -93,7 +93,7 @@ public class VRGazeSelector : MonoBehaviour
         RaycastHit hit; bool hay = Physics.Raycast(ray, out hit, 15f);
         string nombreMirado = hay ? hit.collider.gameObject.name : "nada";
         bool miraBloque = hay && EsObjetoInteractuable(hit.collider);
-        bool clic = Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
+        bool clic = VRInput.ConfirmPressed();
         if (botones.Count > 0 && clic && !miraBloque)
         {
             var b = botones[indice];

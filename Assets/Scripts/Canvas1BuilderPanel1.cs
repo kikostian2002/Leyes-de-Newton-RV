@@ -28,6 +28,7 @@ public static partial class Canvas1Builder
         var byrt = bYa.GetComponent<RectTransform>();
         byrt.anchorMin = new Vector2(0.5f,0); byrt.anchorMax = new Vector2(0.5f,0);
         byrt.pivot = new Vector2(0.5f,0); byrt.anchoredPosition = new Vector2(0,158);
+        bYa.onClick.AddListener(() => { if (GM1.Instance != null) GM1.Instance.OnYaExplore(); });
         bYa.gameObject.SetActive(false);
 
         if (exp != null) { exp.barraFuerza = sld; exp.textFuerzaNum = numF; }
@@ -72,10 +73,15 @@ public static partial class Canvas1Builder
 
         var ley = Mk(pt,"Text_TeoLey","Un cuerpo en reposo permanece en reposo,\ny un cuerpo en movimiento continua en\nmovimiento con velocidad constante,\na menos que actue sobre el una FUERZA NETA.",24,new Vector2(330,150),new Vector2(560,190));
         ley.fontStyle = FontStyles.Bold; ley.color = new Color(1f,0.9f,0.3f); ley.alignment = TextAlignmentOptions.Center;
-        var c1 = Mk(pt,"Text_Inercia","INERCIA\nResistencia al cambio",22,new Vector2(215,-30),new Vector2(330,80));
+
+        // Antes se superponian (centro en 215 y 430, con 330 de ancho cada
+        // uno = se pisaban 115 unidades). Separados a 140 y 490, con 20
+        // de margen limpio entre los dos.
+        var c1 = Mk(pt,"Text_Inercia","INERCIA\nResistencia al cambio",22,new Vector2(140,-30),new Vector2(330,80));
         c1.fontStyle = FontStyles.Bold; c1.alignment = TextAlignmentOptions.Center; c1.color = new Color(0.6f,0.8f,1f);
-        var c2 = Mk(pt,"Text_FNeta","FUERZA NETA\nCausa del cambio",22,new Vector2(430,-30),new Vector2(330,80));
+        var c2 = Mk(pt,"Text_FNeta","FUERZA NETA\nCausa del cambio",22,new Vector2(490,-30),new Vector2(330,80));
         c2.fontStyle = FontStyles.Bold; c2.alignment = TextAlignmentOptions.Center; c2.color = new Color(1f,0.6f,0.5f);
+
         var btnSig = Btn(pt,"Boton_TeoContinuar","Ver desafios >",new Vector2(0,-300),new Vector2(340,64),new Color(0.2f,0.5f,0.9f));
         btnSig.onClick.AddListener(() => { if (GM1.Instance != null) GM1.Instance.IniciarDesafios(); });
         if (ui != null) ui.panelTeoria = pt;

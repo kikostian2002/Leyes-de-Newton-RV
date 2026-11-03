@@ -31,7 +31,7 @@ public static partial class Canvas1Builder
         var ui = Object.FindAnyObjectByType<UI1Manager>();
         var exp = Object.FindAnyObjectByType<ExperimentoController1>();
 
-        BuildHUD(cvs, exp);
+        BuildHUD(cvs, exp, ui);
         BuildBarraFuerza(cvs, exp, ui);
         BuildBotonMenu(cvs);
         BuildBienvenida(cvs, ui);
@@ -41,7 +41,7 @@ public static partial class Canvas1Builder
         BuildEvaluacionYCompleto(cvs, ui);
     }
 
-    static void BuildHUD(GameObject cvs, ExperimentoController1 exp)
+    static void BuildHUD(GameObject cvs, ExperimentoController1 exp, UI1Manager ui)
     {
         var hud = Pnl(cvs,"HUD_Panel",new Vector2(0,1),new Vector2(0,1),new Vector2(240,-185),new Vector2(460,340),new Color(0.05f,0.05f,0.1f,0.9f));
         var tit = Mk(hud,"HUD_Title","OBJETO SELECCIONADO",28,new Vector2(0,138),new Vector2(440,36));
@@ -55,6 +55,10 @@ public static partial class Canvas1Builder
         var velMax = Mk(hud,"Text_VelocidadMax","Vel. maxima: 0.0 m/s",28,new Vector2(0,-90),new Vector2(440,36));
         velMax.fontStyle = FontStyles.Bold; velMax.color = new Color(1f,0.5f,0.5f);
         if (exp != null) { exp.textSuperficie = sup; exp.textDistancia = dist; exp.textVelocidad = vel; exp.textVelocidadMax = velMax; }
+        if (ui != null) ui.hudPanel = hud;
+        // Arranca oculto - MostrarExploracion/MostrarDesafios lo vuelven a
+        // mostrar cuando de verdad hace falta.
+        hud.SetActive(false);
     }
 
     public static TextMeshProUGUI Mk(GameObject p,string n,string t,int fs,Vector2 pos,Vector2 sz)

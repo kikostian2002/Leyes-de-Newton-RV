@@ -42,3 +42,13 @@ sysinfo.txt
 # Archivos temporales del sistema
 .DS_Store
 Thumbs.db
+
+# --- Firebase / resolver (agregado 2026-11-03) ---
+# SDK pesado (216 MB, archivos de hasta 96 MB: GitHub rechaza >100 MB) y
+# configuracion del proyecto Firebase (no publicar en repo publico).
+/Assets/Firebase/
+/Assets/Firebase.meta
+/Assets/GeneratedLocalRepo/
+/Assets/GeneratedLocalRepo.meta
+/Assets/google-services.json
+/Assets/google-services.json.meta

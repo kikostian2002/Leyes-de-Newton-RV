@@ -62,8 +62,8 @@ public class ExperimentoController1 : MonoBehaviour
 
     void ActualizarVR()
     {
-        if (seleccionado == null || Mouse.current == null || Camera.main == null) return;
-        bool clic = Mouse.current.leftButton.wasPressedThisFrame;
+        if (seleccionado == null || Camera.main == null) return;
+        bool clic = VRInput.ConfirmPressed();
 
         if (!acumulando)
         {
@@ -126,8 +126,6 @@ public class ExperimentoController1 : MonoBehaviour
         if (textFuerzaNum != null) textFuerzaNum.text = "0 N";
     }
 
-    // Se llama al cambiar de fase (Teoria, Desafios) para que no quede
-    // "pegada" la seleccion de la Exploracion libre anterior.
     public void LimpiarSeleccion()
     {
         if (seleccionado != null) seleccionado.Seleccionar(false);

@@ -13,10 +13,11 @@ public class ClickSeleccionObjeto1 : MonoBehaviour
 
     void Update()
     {
-        if (Mouse.current == null) return;
-        if (!Mouse.current.leftButton.wasPressedThisFrame) return;
-
         bool vrActivo = UnityEngine.XR.XRSettings.enabled && UnityEngine.XR.XRSettings.isDeviceActive;
+
+        bool clic = vrActivo ? VRInput.ConfirmPressed()
+            : (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame);
+        if (!clic) return;
 
         Ray ray = vrActivo
             ? new Ray(Camera.main.transform.position, Camera.main.transform.forward)

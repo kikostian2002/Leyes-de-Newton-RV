@@ -71,14 +71,15 @@ public partial class CanvasBuilder : MonoBehaviour
 
     void BuildHUD(GameObject cvs)
     {
-        var hud = UIFactory.Pnl(cvs,"HUD_Panel",new Vector2(0,1),new Vector2(0,1),new Vector2(215,-155),new Vector2(420,300),new Color(0.05f,0.05f,0.1f,0.9f));
-        var tit = MkTxt(hud,"HUD_Title","LABORATORIO",35,new Vector2(0,125),new Vector2(400,38));
+        // Agrandado (era 420x300, letra 32) para que se lea mejor.
+        var hud = UIFactory.Pnl(cvs,"HUD_Panel",new Vector2(0,1),new Vector2(0,1),new Vector2(230,-170),new Vector2(460,340),new Color(0.05f,0.05f,0.1f,0.9f));
+        var tit = MkTxt(hud,"HUD_Title","LABORATORIO",38,new Vector2(0,142),new Vector2(440,42));
         tit.fontStyle = FontStyles.Bold; tit.color = new Color(0.4f,0.9f,1f); tit.alignment = TextAlignmentOptions.Center;
-        MkTxt(hud,"Text_Fuerza",    "Fuerza: 0,0 N",  32,new Vector2(0, 79),new Vector2(400,32));
-        MkTxt(hud,"Text_Masa",      "Masa: 1,0 kg",   32,new Vector2(0, 33),new Vector2(400,32));
-        MkTxt(hud,"Text_Aceleracion","Acel: 0,00 m/s2",32,new Vector2(0,-13),new Vector2(400,32));
-        MkTxt(hud,"Text_Velocidad", "Vel: 0,00 m/s",  32,new Vector2(0,-59),new Vector2(400,32));
-        MkTxt(hud,"Text_Distancia", "Dist: 0,00 m",   32,new Vector2(0,-105),new Vector2(400,32));
+        MkTxt(hud,"Text_Fuerza",    "Fuerza: 0,0 N",  36,new Vector2(0, 82),new Vector2(440,38));
+        MkTxt(hud,"Text_Masa",      "Masa: 1,0 kg",   36,new Vector2(0, 32),new Vector2(440,38));
+        MkTxt(hud,"Text_Aceleracion","Acel: 0,00 m/s2",36,new Vector2(0,-18),new Vector2(440,38));
+        MkTxt(hud,"Text_Velocidad", "Vel: 0,00 m/s",  36,new Vector2(0,-68),new Vector2(440,38));
+        MkTxt(hud,"Text_Distancia", "Dist: 0,00 m",   36,new Vector2(0,-118),new Vector2(440,38));
     }
 
     void BuildBarraInferior(GameObject cvs)

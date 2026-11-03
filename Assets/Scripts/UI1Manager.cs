@@ -6,6 +6,7 @@ using System.Collections.Generic;
 
 public class UI1Manager : MonoBehaviour
 {
+    [HideInInspector] public GameObject hudPanel;
     [HideInInspector] public GameObject panelBienvenida;
     [HideInInspector] public Button botonEntendido;
     [HideInInspector] public GameObject panelInstruccion;
@@ -19,10 +20,8 @@ public class UI1Manager : MonoBehaviour
     [HideInInspector] public TextMeshProUGUI textCompleto;
 
     static readonly string[] ORDEN_SUPERFICIES = { "Rugosa", "Lisa", "Sin friccion" };
-    HashSet<string> ultimoEstado = new HashSet<string>();
 
     void SetGO(GameObject go, bool v) { if (go != null) go.SetActive(v); }
-    void CursorLibre() { Cursor.lockState = CursorLockMode.None; Cursor.visible = true; }
 
     void OcultarTodo()
     {
@@ -34,16 +33,16 @@ public class UI1Manager : MonoBehaviour
 
     public void MostrarBienvenida()
     {
-        OcultarTodo(); CursorLibre();
+        OcultarTodo();
+        SetGO(hudPanel, false); // no hace falta mientras no hay nada que empujar todavia
         SetGO(panelBienvenida, true);
     }
 
-    // Exploracion libre, SIN panel de retos todavia (eso aparece recien en
-    // la fase de Desafios).
     public void MostrarExploracion()
     {
         SetGO(panelBienvenida, false);
         SetGO(panelInstruccion, true);
+        SetGO(hudPanel, true); // ahora si, vas a empujar objetos
         if (botonYaExplore != null) botonYaExplore.gameObject.SetActive(true);
         if (textInstruccion != null)
             textInstruccion.text = "Mira un objeto y hace clic para seleccionarlo.\nClic de nuevo para cargar fuerza, y otra vez para empujarlo.";
@@ -51,23 +50,21 @@ public class UI1Manager : MonoBehaviour
 
     public void MostrarTeoria()
     {
-        OcultarTodo(); CursorLibre();
+        OcultarTodo();
+        SetGO(hudPanel, false); // pantalla informativa, no interactuas con objetos
         SetGO(panelTeoria, true);
     }
 
-    // Fase de Desafios: panel al costado, no bloquea la interaccion con los
-    // objetos. Los checks se actualizan en vivo via ActualizarChecksDesafios,
-    // llamado desde GM1 cada vez que se empuja algo (sin importar la fase).
     public void MostrarDesafios(HashSet<string> superficiesCompletadas)
     {
-        OcultarTodo(); CursorLibre();
+        OcultarTodo();
+        SetGO(hudPanel, true); // aca si volves a empujar objetos
         SetGO(panelDesafios, true);
         ActualizarChecksDesafios(superficiesCompletadas);
     }
 
     public void ActualizarChecksDesafios(HashSet<string> superficiesCompletadas)
     {
-        ultimoEstado = superficiesCompletadas;
         if (checksDesafiosResumen == null) return;
         for (int i = 0; i < ORDEN_SUPERFICIES.Length && i < checksDesafiosResumen.Length; i++)
         {
@@ -80,13 +77,15 @@ public class UI1Manager : MonoBehaviour
 
     public void MostrarEvaluacion()
     {
-        OcultarTodo(); CursorLibre();
+        OcultarTodo();
+        SetGO(hudPanel, false);
         SetGO(panelEvaluacion, true);
     }
 
     public void MostrarCompleto(int puntaje, int total, bool aprobado)
     {
-        OcultarTodo(); CursorLibre();
+        OcultarTodo();
+        SetGO(hudPanel, false);
         SetGO(panelCompleto, true);
         if (textCompleto != null)
         {

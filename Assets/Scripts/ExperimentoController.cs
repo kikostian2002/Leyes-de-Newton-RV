@@ -49,14 +49,6 @@ public class ExperimentoController : MonoBehaviour
 
         if (vrActivo) ActualizarVR();
         else ActualizarPC();
-
-        if (uiManager != null && bloqueSeleccionado != null)
-            uiManager.ActualizarHUD(
-                bloqueSeleccionado.FuerzaAplicada,
-                bloqueSeleccionado.masa,
-                bloqueSeleccionado.Aceleracion,
-                bloqueSeleccionado.Velocidad,
-                bloqueSeleccionado.DistanciaRecorrida);
     }
 
     void ActualizarPC()
@@ -80,9 +72,8 @@ public class ExperimentoController : MonoBehaviour
 
     void ActualizarVR()
     {
-        if (Mouse.current == null || Camera.main == null) return;
-
-        bool clic = Mouse.current.leftButton.wasPressedThisFrame;
+        if (Camera.main == null) return;
+        bool clic = VRInput.ConfirmPressed();
 
         if (!acumulando)
         {
